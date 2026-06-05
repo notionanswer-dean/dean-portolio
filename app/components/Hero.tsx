@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import SpotlightCards from "./SpotlightCards";
+import HeroBackground from "./HeroBackground";
 
 // 고정 앞부분 + 끝부분만 교체되는 "질문→답" 토글 타이핑
 const PREFIX = "우리 회사에 딱 맞는 AI 교육";
@@ -71,8 +71,8 @@ export default function Hero() {
       id="hero"
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center"
     >
-      {/* 배경 — 마우스 추적 스포트라이트 카드 reveal (목업, 카드 내용은 추후 교체) */}
-      <SpotlightCards />
+      {/* 배경 — 움직임 적은 은은한 글로우 (배경 이미지 추후 업로드) */}
+      <HeroBackground />
 
       {/* 배지 — 파란 단색 (Hero_ref), 곡률은 버튼과 통일(rounded-xl) */}
       <span className="inline-flex items-center rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-medium tracking-wide text-white">
