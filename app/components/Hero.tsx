@@ -67,50 +67,67 @@ export default function Hero() {
   const typed = useToggleTypewriter();
 
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center"
-    >
+    <section id="hero" className="relative min-h-screen overflow-hidden">
       {/* 배경 — 움직임 적은 은은한 글로우 (배경 이미지 추후 업로드) */}
       <HeroBackground />
 
-      {/* 배지 — 파란 단색 (Hero_ref), 곡률은 버튼과 통일(rounded-xl) */}
-      <span className="inline-flex items-center rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-medium tracking-wide text-white">
-        AI Native 기업으로 향하는 첫걸음
-      </span>
+      {/* 좌측 카피 / 우측 비주얼 (모바일 세로 → 데스크톱 가로) */}
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center gap-12 px-6 py-28 lg:flex-row lg:items-center">
+        {/* ── 좌측: 카피 (좌측 정렬) ───────────────── */}
+        <div className="w-full min-w-0 text-left lg:flex-1">
+            {/* 배지 */}
+            <span className="inline-flex items-center rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-medium tracking-wide text-white">
+              AI Native 기업으로 향하는 첫걸음
+            </span>
 
-      {/* 헤드라인 (토글 타이핑) — break-keep으로 한국어 어절 단위 줄바꿈 */}
-      <h1
-        aria-label={ARIA_HEADLINE}
-        className="mt-6 max-w-4xl text-balance break-keep text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl"
-      >
-        <span aria-hidden>{typed}</span>
-        <span
-          aria-hidden
-          className="ml-1 inline-block w-[3px] -translate-y-1 animate-cursor bg-white align-middle"
-          style={{ height: "0.9em" }}
-        />
-      </h1>
+            {/* 헤드라인 (토글 타이핑) — break-keep으로 한국어 어절 단위 줄바꿈 */}
+            <h1
+              aria-label={ARIA_HEADLINE}
+              className="mt-6 break-keep text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+              <span aria-hidden>{typed}</span>
+              <span
+                aria-hidden
+                className="ml-1 inline-block w-[3px] -translate-y-1 animate-cursor bg-white align-middle"
+                style={{ height: "0.9em" }}
+              />
+            </h1>
 
-      {/* 서브 — 핵심 커리어. break-keep(어절 줄바꿈) + text-pretty(외톨이 단어 방지), 폭은 넓게 */}
-      <p className="mt-7 max-w-3xl text-pretty break-keep text-base leading-relaxed text-white/65 sm:text-lg">
-        SBS 전사 AI 교육부터 한국표준협회·한국능률협회 소속으로 수많은
-        기업·기관을 교육해 왔습니다. 현장에 딱 맞는 맞춤형 커리큘럼과, 강의
-        후에도 평생 활용하는 교재까지 함께 설계합니다.{" "}
-        <span className="text-white/90">
-          평균 강의 만족도{" "}
-          <strong className="font-semibold text-white">4.9 / 5.0</strong>.
-        </span>
-      </p>
+            {/* 서브 — 핵심 커리어 */}
+            <p className="mt-7 max-w-xl text-pretty break-keep text-base leading-relaxed text-white/65 sm:text-lg">
+              SBS 전사 AI 교육부터 한국표준협회·한국능률협회 소속으로 수많은
+              기업·기관을 교육해 왔습니다. 현장에 딱 맞는 맞춤형 커리큘럼과,
+              강의 후에도 평생 활용하는 교재까지 함께 설계합니다.{" "}
+              <span className="text-white/90">
+                평균 강의 만족도{" "}
+                <strong className="font-semibold text-white">4.9 / 5.0</strong>.
+              </span>
+            </p>
 
-      {/* CTA — Hero_ref 곡률(살짝 둥근 모서리) */}
-      <a
-        href="#programs"
-        className="mt-9 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/85"
-      >
-        강의 살펴보기
-        <span aria-hidden>→</span>
-      </a>
+            {/* CTA */}
+            <a
+              href="#programs"
+              className="mt-9 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/85"
+            >
+              강의 살펴보기
+              <span aria-hidden>→</span>
+            </a>
+          </div>
+
+          {/* ── 우측: 비주얼 자리 (이미지 추후 업로드, 모바일 숨김) ── */}
+          <div className="relative hidden aspect-square w-full items-center justify-center lg:flex lg:flex-1">
+            {/* 파란 글로우 */}
+            <div
+              aria-hidden
+              className="absolute h-3/4 w-3/4 rounded-full bg-blue-500/25 blur-[90px]"
+            />
+            {/* 임시 글래스 오브젝트 — 추후 3D/이미지로 교체 */}
+            <div
+              aria-hidden
+              className="relative h-3/5 w-3/5 rotate-12 rounded-[2rem] border border-white/15 bg-gradient-to-br from-blue-300/25 to-blue-700/25 shadow-2xl backdrop-blur-sm"
+            />
+          </div>
+      </div>
 
       {/* 스크롤 인디케이터 */}
       <div className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-white/40">
